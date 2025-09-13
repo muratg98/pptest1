@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* React Advanced Cropper styles */
+@import 'react-advanced-cropper/dist/style.css';
+
+/* PrinterPix Design System - Tailwind v4 (Light default, Dark on .dark) */
+@theme {
+  /* Base colors */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(210 10% 23%);
+
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(210 10% 23%);
+
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(210 10% 23%);
+
+  /* Primary - Professional blue */
+  --color-primary: hsl(210 100% 45%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  /* Secondary - Tool panels */
+  --color-secondary: hsl(210 5% 96%);
+  --color-secondary-foreground: hsl(210 10% 23%);
+
+  --color-muted: hsl(210 5% 96%);
+  --color-muted-foreground: hsl(210 8% 55%);
+
+  --color-accent: hsl(210 5% 96%);
+  --color-accent-foreground: hsl(210 10% 23%);
+
+  /* PrinterPix Pink for prices */
+  --color-price: hsl(330 100% 60%);
+  --color-price-foreground: hsl(0 0% 100%);
+
+  /* Tool panels */
+  --color-tool-panel: hsl(210 10% 98%);
+  --color-tool-panel-foreground: hsl(210 10% 23%);
+
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+
+  --color-border: hsl(210 10% 90%);
+  --color-input: hsl(210 10% 95%);
+  --color-ring: hsl(210 100% 45%);
+
+  --radius: 0.75rem;
+
+  /* Gradients */
+  --gradient-upload: linear-gradient(135deg, hsl(var(--color-primary)), hsl(210 100% 55%));
+  --gradient-tool: linear-gradient(180deg, hsl(var(--color-tool-panel)), hsl(210 5% 95%));
+
+  /* Shadows */
+  --shadow-upload: 0 10px 30px -10px hsl(var(--color-primary) / 0.3);
+  --shadow-card: 0 4px 12px -4px hsl(210 10% 23% / 0.1);
+  --shadow-preview: 0 8px 25px -8px hsl(210 10% 23% / 0.15);
+
+  /* Animations */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Sidebar */
+  --color-sidebar-background: hsl(0 0% 98%);
+  --color-sidebar-foreground: hsl(240 5.3% 26.1%);
+  --color-sidebar-primary: hsl(240 5.9% 10%);
+  --color-sidebar-primary-foreground: hsl(0 0% 98%);
+  --color-sidebar-accent: hsl(240 4.8% 95.9%);
+  --color-sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --color-sidebar-border: hsl(220 13% 91%);
+  --color-sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom components */
+@layer components {
+  .upload-button {
+    @apply relative overflow-hidden;
+    background: var(--gradient-upload);
+    box-shadow: var(--shadow-upload);
+    transition: var(--transition-bounce);
+  }
+  .upload-button:hover {
+    @apply scale-105;
+    box-shadow: 0 15px 35px -10px hsl(var(--color-primary) / 0.4);
+  }
+
+  .spinner {
+    @apply animate-spin rounded-full border-4 border-muted;
+    border-top-color: hsl(var(--color-primary));
+  }
+
+  .tool-panel {
+    background: var(--gradient-tool);
+    box-shadow: var(--shadow-card);
+  }
+
+  .preview-container {
+    box-shadow: var(--shadow-preview);
+    @apply rounded-lg overflow-hidden bg-card;
+  }
+
+  .price-text {
+    @apply font-bold;
+    color: hsl(var(--color-price));
+  }
+
+  .tab-active {
+    @apply bg-primary text-primary-foreground;
+    box-shadow: 0 2px 8px -2px hsl(var(--color-primary) / 0.3);
+  }
+  .tab-inactive {
+    @apply bg-muted text-muted-foreground hover:bg-secondary;
+    transition: var(--transition-smooth);
+  }
+
+  .size-option {
+    @apply border border-border rounded-lg p-4 cursor-pointer;
+    transition: var(--transition-smooth);
+  }
+  .size-option:hover {
+    @apply border-primary bg-primary/5;
+  }
+  .size-option.selected {
+    @apply border-primary bg-primary/10;
+    box-shadow: 0 0 0 1px hsl(var(--color-primary));
+  }
+
+  .cropper {
+    @apply bg-white;
+  }
+  .cropper .react-advanced-cropper__background {
+    @apply bg-white;
+  }
+  .cropper .react-advanced-cropper__foreground {
+    @apply border-primary;
+    border-width: 2px;
+  }
+  .cropper .react-advanced-cropper__handler {
+    @apply bg-primary border-primary-foreground;
+    width: 12px;
+    height: 12px;
+  }
+
+  .fixed-overly {
+    color: white !important;
+  }
+}
